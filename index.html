@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caption Studio — Tamil, Tanglish &amp; multi-language captions for creators</title>
+<meta name="description" content="Free AI caption studio for Tamil, Hindi and more. Auto captions, Tanglish, lyric videos, short-film subtitles and 50+ styles. Runs in your browser — videos never leave your device.">
+<meta name="theme-color" content="#ffd21f"><meta property="og:title" content="Caption Studio"><meta property="og:description" content="Auto captions in Tamil and Indian languages, Tanglish, lyric videos and film subtitles — private, in your browser."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd21f'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23111'%3ECC%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dancing+Script:wght@700&family=Montserrat:ital,wght@0,500;0,700;0,800;0,900;1,900&family=Poppins:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,700&family=Great+Vibes&family=Caveat:wght@700&family=Anton&family=Oswald:wght@500&family=Pacifico&family=Archivo+Black&family=Allura&family=Permanent+Marker&family=Noto+Sans+Tamil:wght@700&family=Noto+Sans+Devanagari:wght@700&family=Noto+Sans+Malayalam:wght@700&family=Noto+Sans+Telugu:wght@700&family=Noto+Sans+Kannada:wght@700&family=Noto+Sans+Bengali:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--p:rgba(255,255,255,.06);--p2:rgba(255,255,255,.09);--b:rgba(255,255,255,.14);--t:#f6f6fa;--m:#aeb2c4;--a:#ffd21f;--in:rgba(0,0,0,.32)}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;color:var(--t);font:14px/1.45 Poppins,'Noto Sans Tamil',system-ui,sans-serif;background:#090912}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 420px at 8% 8%,#ffd21f40,transparent),radial-gradient(700px 520px at 92% 15%,#6a5cff66,transparent),radial-gradient(800px 520px at 50% 105%,#00c2ff40,transparent)}
+button,select,input,textarea{font:inherit;color:var(--t)}option{background:#1b1b2a}
+button{background:var(--p2);border:1px solid var(--b);border-radius:10px;padding:7px 12px;cursor:pointer;transition:.15s}
+button:hover:not(:disabled){border-color:var(--a);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:default}
+button.pri{background:var(--a);border-color:var(--a);color:#111;font-weight:700}button.cx{background:#ff4d5e;border-color:#ff4d5e;color:#fff}button.big{padding:11px 22px;font-size:15px}
+button.next{animation:pl 1.6s infinite}@keyframes pl{0%,100%{box-shadow:0 0 0 0 #ffd21f99}50%{box-shadow:0 0 0 9px #ffd21f00}}
+a{color:var(--a)}[hidden]{display:none!important}
+header{display:flex;gap:14px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--b);flex-wrap:wrap;background:rgba(255,255,255,.04);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.brand{display:flex;gap:10px;align-items:center}.brand b{display:block;font-size:16px;line-height:1.1}.brand small{color:var(--m);font-size:11px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--a);color:#111;font-weight:900;display:grid;place-items:center}
+#steps{display:flex;gap:6px;list-style:none;margin:0 auto;padding:0;counter-reset:s}#steps li{counter-increment:s;padding:4px 11px;border-radius:99px;background:var(--p);color:var(--m);font-size:12px}
+#steps li::before{content:counter(s) '. '}#steps li.done{background:#ffd21f55;color:#fff}#steps li.cur{background:var(--a);color:#111;font-weight:700}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.acts select{background:var(--in);border:1px solid var(--b);border-radius:10px;padding:7px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:330px minmax(0,1fr) 350px;gap:12px;padding:12px}
+.pan{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 40px #0006,inset 0 1px 0 rgba(255,255,255,.18);background:var(--p);border:1px solid var(--b);border-radius:16px;padding:14px;overflow:auto;min-height:0}
+h3{font-size:11px;margin:12px 0 7px;color:var(--m);text-transform:uppercase;letter-spacing:.08em}h3:first-child{margin-top:0}
+details{background:var(--p);border:1px solid var(--b);border-radius:12px;padding:8px 10px;margin-bottom:10px}summary{cursor:pointer;font-weight:600;font-size:13px}
+.row{background:var(--p2);border:1px solid transparent;border-radius:10px;padding:8px;margin-bottom:8px}.row.on{border-color:var(--a)}
+.tm{display:flex;gap:6px;margin-bottom:6px}.tm input{width:66px;background:var(--in);border:1px solid var(--b);border-radius:6px;padding:3px 5px}.tm button{margin-left:auto;padding:2px 9px}
+textarea{width:100%;background:var(--in);border:1px solid var(--b);border-radius:8px;padding:7px;resize:vertical}
+#stage{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;gap:10px}
+#drop{flex:1;display:grid;place-items:center;width:100%;border:2px dashed var(--b);border-radius:16px;cursor:pointer;padding:24px;text-align:center}#drop.h{border-color:var(--a);background:#ffd21f12}
+.hero h2{font-size:clamp(22px,3.2vw,34px);margin:8px 0;line-height:1.15}.hero p{color:var(--m);max-width:460px;margin:0 auto 14px}.hero .ico{font-size:44px}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}.chips span{background:var(--p2);border:1px solid var(--b);border-radius:99px;padding:3px 11px;font-size:12px}
+canvas#cv{max-width:100%;max-height:62vh;background:#000;border-radius:10px;cursor:pointer}
+#bar{display:none;width:100%;gap:10px;align-items:center}#bar input{flex:1;accent-color:var(--a)}
+#pg{width:100%;height:5px;border-radius:5px;background:var(--in);overflow:hidden;display:none}#pg i{display:block;height:100%;width:0;background:var(--a)}
+#st{color:var(--m);font-size:12px;min-height:16px;text-align:center}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.card{border:2px solid var(--b);border-radius:10px;background:rgba(15,15,30,.45);cursor:pointer;overflow:hidden;transition:.15s}.card:hover{border-color:#ffd21f88}.card.on{border-color:var(--a)}
+.card canvas{display:block;width:100%}.card small{display:block;padding:3px 7px;color:var(--m)}
+.ct{display:grid;grid-template-columns:105px 1fr;gap:6px 8px;align-items:center}.ct input[type=color]{width:100%;height:26px;padding:0;border:0;background:none}.ct input[type=range]{width:100%;accent-color:var(--a)}
+.ct select,.ct input:not([type]){background:var(--in);border:1px solid var(--b);border-radius:8px;padding:5px;width:100%}
+.seg{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}.seg button{padding:5px 10px;font-size:12px}.seg button.on{background:var(--a);color:#111;border-color:var(--a);font-weight:700}
+.mini{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chk{display:block;margin:6px 0;color:var(--m);font-size:12.5px}
+footer{padding:8px 16px;color:var(--m);font-size:12px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;border-top:1px solid var(--b)}footer button{background:none;border:0;color:var(--a);padding:0;text-decoration:underline}
+dialog{background:#15151f;color:var(--t);border:1px solid var(--b);border-radius:16px;max-width:560px;width:92%;padding:20px}dialog::backdrop{background:#000a}dialog h2{margin:0 0 8px}dialog li{margin:4px 0}kbd{background:var(--p2);border:1px solid var(--b);border-radius:5px;padding:1px 6px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:#1d1d2b;border:1px solid var(--a);border-radius:12px;padding:10px 16px;transition:.25s;z-index:9;max-width:90%}#toast.on{opacity:1;transform:translate(-50%,0)}
+#banner{background:#ff4d5e;color:#fff;text-align:center;padding:6px;font-size:13px}
+@media(max-width:1000px){body{height:auto}html{height:auto}main{display:flex;flex-direction:column;overflow:visible}#stage{order:1}#right{order:2}#left{order:3}.pan{overflow:visible}#steps{order:3;width:100%;justify-content:center;margin:0}canvas#cv{max-height:55vh}}
+@media(max-width:600px){.acts{width:100%}.acts button,.acts select{flex:1}button{padding:10px 12px}.cards{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div id="banner" hidden></div>
+<header>
+ <div class="brand"><span class="logo">CC</span><div><b>Caption Studio</b><small>Tamil &amp; Indian-language captions</small></div></div>
+ <ol id="steps"><li class="cur">Upload</li><li>Transcribe</li><li>Style</li><li>Export</li></ol>
+ <div class="acts">
+  <select id="mdl" title="Speech model"><option value="Xenova/whisper-tiny">Fast</option><option value="Xenova/whisper-base">Balanced</option><option value="Xenova/whisper-small" selected>Accurate</option></select>
+  <button id="tr" class="pri" disabled>✨ Transcribe</button><button id="imp" disabled>Import .srt</button><button id="srt" disabled>Export .srt</button><button id="ex" class="pri" disabled>⬇ Export video</button><button id="hp" title="Help">?</button>
+ </div>
+ <input id="fi" type="file" accept="video/*" hidden><input id="fs" type="file" accept=".srt" hidden><input id="fl" type="file" accept=".lrc,.txt" hidden>
+</header>
+<main>
+<section class="pan" id="left">
+ <div class="mini" style="margin-top:0"><button id="tc" class="pri">Captions</button><button id="tl">🎵 Lyrics</button></div>
+ <div id="lyp" hidden><textarea id="lt" rows="9" placeholder="Paste lyrics here, one line per caption (Tamil or Tanglish)…"></textarea><div class="mini"><button id="la">⚡ Auto-spread</button><button id="lk">👆 Tap-sync</button><button id="li">Import .lrc</button><button id="le">Export .lrc</button></div><div id="lh" style="color:var(--m);font-size:12px;line-height:1.6">Auto-spread places lines across the singing part. For exact timing use Tap-sync: play the song and press Space on every line start.</div></div>
+ <div id="cap">
+  <details open><summary>Language &amp; options</summary><div class="ct" style="margin-top:8px"><label>Spoken</label><select id="lg"></select><label>Translate to</label><select id="tg"></select><label>Output</label><select id="out"><option value="">Native script</option><option value="roman" selected>Tanglish / Roman</option></select></div>
+  <label class="chk"><input type="checkbox" id="wen"> Speech → English directly (fast)</label><label class="chk"><input type="checkbox" id="song"> 🎵 Song / music-video mode (boosts vocals, marks instrumental ♪)</label>
+  <div class="mini"><button id="tx">🌐 Translate</button><button id="rm">Tanglish</button><button id="ro">↺ Original</button></div></details>
+  <div class="mini" style="align-items:center">Words/line <input id="wpc" type="number" min="1" max="12" value="4" style="width:54px;background:var(--in);border:1px solid var(--b);border-radius:8px;padding:4px"><button id="rg">Regroup</button><button id="add" style="margin-left:auto">+ Add</button></div>
+  <div id="list"><p style="color:var(--m)">Load a video, then press Transcribe.</p></div>
+ </div>
+</section>
+<section class="pan" id="stage">
+ <div id="drop"><div class="hero"><div class="ico">🎬</div><h2>Captions for creators, in seconds</h2><p>Drop a video (up to 8 minutes) — Tamil, Hindi, English and more. Nothing is uploaded; everything runs on your device.</p><div class="chips"><span>Tanglish</span><span>Lyric videos</span><span>Short films</span><span>52 styles</span></div><button class="pri big">Choose a video</button><div style="color:var(--m);font-size:12px;margin-top:8px">MP4 · MOV · WebM</div></div></div>
+ <canvas id="cv" width="540" height="960" hidden></canvas><video id="v" playsinline hidden></video>
+ <div id="bar"><button id="pl">▶</button><input id="sk" type="range" min="0" max="1" step=".01" value="0"><span id="tt">0:00</span></div><div id="pg"><i></i></div><div id="st"></div>
+</section>
+<section class="pan" id="right">
+ <h3>Frame</h3><div class="seg" id="fr"></div><div class="ct"><label>Background</label><input type="color" id="fbg" value="#0b0b0d"><label>Fill (crop)</label><input type="checkbox" id="ffill"></div>
+ <h3>Mode</h3><div class="seg" id="seg"></div><div id="mh" style="color:var(--m);font-size:12px;margin-bottom:10px"></div>
+ <div id="film" class="ct" style="margin-bottom:12px" hidden><label>Film title</label><input id="ft" placeholder="Title card text"><label>Directed by</label><input id="fb" placeholder="Name"><label>Cinema bars</label><input type="checkbox" id="fbars"><label>Film grain</label><input type="checkbox" id="fgr"></div>
+ <h3>Styles</h3><div class="cards" id="cards"></div><h3>Customise</h3><div class="ct" id="ct"></div>
+ <p style="color:var(--m);font-size:12px;margin-top:14px">Tip: pause on a caption, then drag it in the video to move it. Drag the yellow dot or scroll to resize.</p>
+</section>
+</main>
+<footer><span>🔒 Your videos never leave your device</span><button id="fbk">Send feedback</button><button id="tm">Terms &amp; privacy</button><span>© 2026 Caption Studio · Beta</span></footer>
+<dialog id="dh"><h2>How it works</h2><ol><li><b>Upload</b> a video (max 8 min).</li><li><b>Transcribe</b> — pick the spoken language (Tamil is the default) and press the yellow button. For songs, tick Song mode, or paste lyrics in the Lyrics tab.</li><li><b>Style</b> — choose a mode (Short-form, Long-form, Lyrics, Short film), pick a style, edit text and timing, move or resize captions.</li><li><b>Export</b> the video with captions, or just the .srt / .lrc file.</li></ol><p><b>Shortcuts:</b> <kbd>Space</kbd> play / pause · <kbd>←</kbd> <kbd>→</kbd> jump 2s · scroll on video to resize text.</p><p style="color:var(--m);font-size:12px">The first transcription downloads an AI model (cached after that). Export plays the video in real time, so keep the tab open. Works best in Chrome, Edge or Brave on a computer.</p><button class="pri x">Got it</button></dialog>
+<dialog id="dt"><h2>Terms &amp; privacy (beta)</h2><ul><li>Videos are processed on your device and are not uploaded to our servers.</li><li>The first run downloads AI models from public CDNs (e.g. jsDelivr, Hugging Face); those providers see a normal web request.</li><li>Only use videos, music and lyrics you have the right to use. You are responsible for what you caption and publish.</li><li>This is a beta: captions and translations can be wrong — always review before publishing.</li><li>Feedback you send us is used to improve Caption Studio.</li></ul><p style="color:var(--m);font-size:12px">Template wording — have a lawyer review before public launch.</p><button class="pri x">Close</button></dialog>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),v=$('#v'),cv=$('#cv'),cx=cv.getContext('2d',{alpha:false});
+let caps=[],file=null,busy=false,S,aud=null,lastOn=-2;
+let BOX=null,drag=null,sel=-1;const B={f:'Montserrat',w:800,i:0,up:0,fill:'#fff',g2:null,hi:'#ff8a1f',st:'#000',sw:0,gl:'#000',gb:0,size:84,y:.62,x:.5,bx:0,bc:'#000000',pop:1,kar:1,k1:1,k2:1};
+const T={...B,kar:0,pop:0,size:88};
+const OLD=[
+ {n:'Hypro Special',hi:'#ff8a1f',gl:'#ff7a1a',gb:22,sw:2},
+ {n:'Whiteout',f:'Poppins',w:700,hi:'#fff',gl:'#fff',gb:14},
+ {n:'Gradient Base',w:900,g2:'#8a8a8a',hi:'#ffb000',gl:'#000',gb:10},
+ {n:'Pearl Script',f:'Poppins',hi:'#f1dcae',st:'#2a2218',sw:6},
+ {n:'Sapphire Script',f:'Dancing Script',w:700,fill:'#2f6bff',hi:'#8bb8ff',gl:'#1a3cff',gb:16,size:96},
+ {n:'Neon Emerald',w:900,up:1,fill:'#19ff4d',hi:'#fff',st:'#000',sw:8,gl:'#19ff4d',gb:12,size:70},
+ {n:'Azure Slant',w:900,i:1,hi:'#3db4ff',st:'#000',sw:8},
+ {n:'Classic Yellow',f:'Bebas Neue',w:400,up:1,hi:'#ffe600',st:'#000',sw:10,size:110},
+ {n:'Boxed',f:'Poppins',hi:'#ffd21f',bx:1,bc:'#000000',pop:0,size:64}].map(x=>({...B,...x}));
+const NEW=[
+ {n:'Pop Lyric',f:'Montserrat',w:600,stack:1,size:92},
+ {n:'Script Centre',f:'Poppins',w:700,k1:.55,f2:'Great Vibes',w2:400,fill2:'#ff2d3f',k2:2.4,u2:0,size:80},
+ {n:'Lesson Serif',f:'Anton',w:400,up:1,fill:'#ff2d2d',f2:'Playfair Display',w2:700,i2:1,fill2:'#fff',k2:1.3,u2:0,acc:'first',size:90},
+ {n:'Wiggle Hand',f:'Caveat',w:700,wig:1,size:104,f2:'Permanent Marker',w2:400,k2:.95},
+ {n:'Underline Hand',f:'Caveat',w:700,size:100,ul:'#ff2d3f',f2:'Permanent Marker',w2:400,k2:.9},
+ {n:'Red Signature',f:'Anton',w:400,up:1,fill:'#ff1a1a',gl:'#ff1a1a',gb:16,f2:'Great Vibes',w2:400,fill2:'#fff',gl2:'#000',k2:1.5,u2:0,acc:'last',size:100},
+ {n:'Glow Caps',f:'Oswald',w:500,up:1,gl:'#fff',gb:20,stack:0,size:86},
+ {n:'Italic Glow',f:'Poppins',w:700,gl:'#8dffb0',gb:14,f2:'Playfair Display',w2:700,i2:1,k2:1.3,u2:0,acc:'first',size:86},
+ {n:'Mint Pop',f:'Poppins',w:700,k1:.5,f2:'Archivo Black',w2:400,fill2:'#5dffb0',k2:2.7,u2:0,size:80,stack:1},
+ {n:'Paper Tags',f:'Archivo Black',w:400,tag:'#c8573a',size:66},
+ {n:'Warm Duo',f:'Poppins',w:700,k1:.55,f2:'Montserrat',w2:900,fill2:'#ff9a1f',k2:1.9,size:84,stack:1},
+ {n:'Kinetic Energy',f:'Anton',w:400,up:1,stack:1,f2:'Anton',fill2:'#c6ff1a',k2:1.35,size:100},
+ {n:'Quiet Luxe',f:'Montserrat',w:700,up:1,f2:'Great Vibes',w2:400,k2:1.1,u2:0,acc:'last',gl:'#000',gb:8,size:80},
+ {n:'Neon Vibes',f:'Pacifico',w:400,fill:'#39ff14',gl:'#39ff14',gb:22,f2:'Playfair Display',w2:700,i2:1,fill2:'#fff',gl2:'#000',k2:.65,u2:0,acc:'last',size:96},
+ {n:'Hyper Clean',f:'Montserrat',w:900,up:1,k1:.55,f2:'Montserrat',w2:900,fill2:'#39ff6a',gl2:'#39ff6a',gb2:18,k2:1.5,stack:1,size:84},
+ {n:'Magazine',f:'Montserrat',w:900,i:1,up:1,f2:'Allura',w2:400,i2:0,k2:1.3,u2:0,acc:'first',size:82,gl:'#000',gb:8},
+ {n:'Ink Flow',f:'Great Vibes',w:400,size:130,gl:'#000',gb:10},
+ {n:'Editorial',f:'Poppins',w:500,size:58,y:.75,bx:1,bc:'#000000'},
+ {n:'Viral Minimal',f:'Poppins',w:600,k1:.55,f2:'Poppins',w2:900,fill2:'#1fd35f',k2:2.3,size:84,stack:1},
+ {n:'Script Duo',f:'Anton',w:400,up:1,fill:'#f4ff5a',f2:'Great Vibes',w2:400,fill2:'#ff2d3f',k2:1.5,u2:0,acc:'last',size:100,stack:1},
+ {n:'Lyric Video',f:'Poppins',w:700,lyr:1,kar:1,pop:1,hi:'#ffd21f',size:68,y:.5}].map(x=>({...T,...x}));
+const Lb={...B,kar:0,pop:0,size:56,y:.86,w:700,sw:6,st:'#000'};
+const LONG=[
+ {n:'Clean Outline',f:'Poppins'},{n:'YouTube Box',f:'Poppins',w:600,bx:1,sw:0,size:52},{n:'Yellow Subtitle',f:'Poppins',fill:'#ffe84a'},
+ {n:'Soft Shadow',f:'Montserrat',sw:0,gl:'#000',gb:14},{n:'Highlight Key',f:'Poppins',w:600,k2:1.12,f2:'Poppins',w2:800,fill2:'#ffd21f'},
+ {n:'Minimal Light',f:'Montserrat',w:500,sw:0,gl:'#000',gb:10,size:50},{n:'Tutorial Pop',f:'Poppins',hi:'#ffd21f',kar:1},
+ {n:'News Bar',f:'Oswald',w:500,up:1,bx:1,bc:'#c8102e',sw:0,size:50}].map(x=>({...Lb,...x}));
+const Yb={...B,kar:0,pop:0,wipe:1,size:70,y:.5,w:800,hi:'#ffd21f',fill:'#fff'};
+const LYR=[
+ {n:'Lyric 3-Line',f:'Poppins',lyr:1,gl:'#000',gb:12},{n:'Karaoke Sweep',f:'Poppins',gl:'#000',gb:10,size:76},
+ {n:'Neon Karaoke',f:'Pacifico',w:400,fill:'#9be8ff',hi:'#39ff14',gl:'#39ff14',gb:22,size:84},
+ {n:'Big Single Line',f:'Anton',w:400,up:1,size:130,hi:'#ff3b5c',gl:'#000',gb:14},
+ {n:'Poetic Serif',f:'Playfair Display',w:700,i:1,lyr:1,hi:'#ffe1a8',gl:'#000',gb:10,size:66},
+ {n:'Retro Wave',f:'Archivo Black',w:400,up:1,fill:'#ff4fd8',g2:'#4ff0ff',hi:'#fff',gl:'#ff4fd8',gb:18,lyr:1,size:62},
+ {n:'Minimal Lyrics',f:'Montserrat',w:500,lyr:1,fill:'#cfcfcf',hi:'#fff',size:56},
+ {n:'Tamil Gold',f:'Noto Sans Tamil',w:700,hi:'#ffcf40',lyr:1,gl:'#000',gb:12,size:66}].map(x=>({...Yb,...x}));
+const Fb={...B,kar:0,pop:0,size:52,y:.84,w:500,sw:5,st:'#000',fade:1};
+const FILMS=[
+ {n:'Cinema Classic',f:'Poppins'},{n:'Arthouse Serif',f:'Playfair Display',w:700,i:1,sw:0,gl:'#000',gb:12,size:58},
+ {n:'Documentary Yellow',f:'Montserrat',w:700,fill:'#ffe066'},{n:'Noir Box',f:'Poppins',bx:1,sw:0,size:46},
+ {n:'Soft Whisper',f:'Montserrat',fill:'#f2f2f2',sw:0,gl:'#000',gb:16,size:46},{n:'Dramatic Caps',f:'Oswald',up:1,sw:0,gl:'#000',gb:12,size:56}].map(x=>({...Fb,...x}));
+const MODES={short:{n:'Short-form',s:[...NEW,...OLD],wpc:4,h:'Reels / Shorts / TikTok — big, animated, 3–4 words at a time.'},
+ long:{n:'Long-form',s:LONG,wpc:8,h:'YouTube / lectures — readable bottom lines, 6–8 words each.'},
+ lyric:{n:'Lyrics',s:LYR,wpc:6,h:'Music videos — karaoke sweep + lyric lines. Paste and sync lyrics in the 🎵 Lyrics tab (left).'},
+ film:{n:'Short film',s:FILMS,wpc:10,h:'Cinematic subtitles: soft fade, optional bars, grain and a title card.'}};
+let MODE='short',STY=MODES.short.s;S={...STY[0]};
+function setMode(m){MODE=m;STY=MODES[m].s;S={...STY[0]};$('#wpc').value=MODES[m].wpc;$('#mh').textContent=MODES[m].h;$('#film').hidden=m!=='film';
+ document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));buildCards();syncCt();tab(m==='lyric'?1:0)}
+const FB=',"Noto Sans Tamil","Noto Sans Devanagari","Noto Sans Malayalam","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Bengali",sans-serif';
+const fnt=(s,px)=>`${s.i?'italic ':''}${s.w} ${px}px "${s.f}"${FB}`;
+const FONTS=['Montserrat','Poppins','Dancing Script','Bebas Neue','Playfair Display','Great Vibes','Caveat','Anton','Oswald','Pacifico','Archivo Black','Allura','Permanent Marker','Noto Sans Tamil'];
+
+function drawCap(c,W,H,words,t,s,yc,k=1){
+ c.save();c.textBaseline='middle';c.textAlign='left';c.lineJoin='round';
+ const base=s.size*W/1080*k,sc=W/1080,sp=base*.28;
+ const hasA=s.f2||s.k2!=1||s.fill2;let ac=-1;
+ if(hasA){const n=words.map(x=>x.w.length);ac=s.acc==='first'?0:s.acc==='last'?words.length-1:n.indexOf(Math.max(...n))}
+ let ai=-1;words.forEach((w,i)=>{if(t>=w.s)ai=i});
+ const ws=words.map((w,i)=>{const a=i===ac,u=a&&s.u2!==undefined?s.u2:s.up,px=base*(a?s.k2:s.k1);
+  const o={i,a,px,s:w.s,e:w.e,t:u?w.w.toUpperCase():w.w,font:a&&s.f2?`${s.i2?'italic ':''}${s.w2||s.w} ${px}px "${s.f2}"${FB}`:fnt(s,px)};
+  c.font=o.font;o.m=c.measureText(o.t).width;return o});
+ const lines=[];let L=[],lw=0;
+ ws.forEach(o=>{if(L.length&&(s.stack||lw+sp+o.m>W*.86)){lines.push(L);L=[];lw=0}lw+=(L.length?sp:0)+o.m;L.push(o)});lines.push(L);
+ const lhs=lines.map(L=>Math.max(...L.map(o=>o.px))*1.2),tot=lhs.reduce((a,b)=>a+b,0);let y=yc*H-tot/2,x0=1e9,x1=-1e9,ty0=1e9,ty1=-1e9;
+ lines.forEach((L,li)=>{const yy=y+lhs[li]/2;y+=lhs[li];const tw=L.reduce((a,o)=>a+o.m,0)+sp*(L.length-1);let x=W*(s.x??.5)-tw/2;x0=Math.min(x0,x);x1=Math.max(x1,x+tw);ty0=Math.min(ty0,yy-lhs[li]/2);ty1=Math.max(ty1,yy+lhs[li]/2);
+  if(s.bx){const px=lhs[li]/1.2;c.save();c.fillStyle=s.bc+'cc';c.beginPath();c.roundRect(x-px*.4,yy-px*.65,tw+px*.8,px*1.3,px*.25);c.fill();c.restore()}
+  for(const o of L){c.save();const on=s.kar&&o.i===ai,cw=x+o.m/2;
+   c.translate(cw,yy);if(s.wig)c.rotate(Math.sin(t*14+o.i*1.7)*.06);if(on&&s.pop)c.scale(1.1,1.1);c.translate(-cw,-yy);c.font=o.font;
+   if(s.tag){c.save();c.fillStyle=s.tag;c.translate(cw,yy);c.rotate((o.i%2?1:-1)*.04);c.fillRect(-o.m/2-o.px*.2,-o.px*.62,o.m+o.px*.4,o.px*1.24);c.restore()}
+   if(s.sw){c.lineWidth=s.sw*sc;c.strokeStyle=s.st;c.shadowBlur=0;c.strokeText(o.t,x,yy)}
+   const gb=o.a&&s.gb2!==undefined?s.gb2:s.gb;if(gb){c.shadowColor=o.a&&s.gl2?s.gl2:s.gl;c.shadowBlur=gb*sc}
+   if(on)c.fillStyle=s.hi;else if(o.a&&s.fill2)c.fillStyle=s.fill2;
+   else if(s.g2){const g=c.createLinearGradient(0,yy-o.px/2,0,yy+o.px/2);g.addColorStop(0,s.fill);g.addColorStop(1,s.g2);c.fillStyle=g}else c.fillStyle=s.fill;
+   if(s.wipe){const ga=c.globalAlpha,pg=t>=o.e?1:t<=o.s?0:(t-o.s)/Math.max(.05,o.e-o.s);c.globalAlpha=ga*.5;c.fillText(o.t,x,yy);c.globalAlpha=ga;if(pg>0){c.save();c.beginPath();c.rect(x-6,yy-o.px,(o.m+12)*pg,o.px*2);c.clip();c.fillStyle=s.hi;c.fillText(o.t,x,yy);c.restore()}}else c.fillText(o.t,x,yy);
+   if(s.ul&&o.a){c.shadowBlur=0;c.strokeStyle=s.ul;c.lineWidth=o.px*.07;c.lineCap='round';c.beginPath();const u=yy+o.px*.52;c.moveTo(x,u);c.quadraticCurveTo(x+o.m*.25,u+o.px*.14,x+o.m*.5,u);c.quadraticCurveTo(x+o.m*.75,u-o.px*.1,x+o.m,u+o.px*.05);c.stroke()}
+   c.restore();x+=o.m+sp}});
+ BOX=[x0,ty0,x1,ty1];c.restore()}
+
+/* ---------- caption model ---------- */
+const txt=c=>c.words.map(w=>w.w).join(' ');
+function mk(text,s,e){const a=text.trim().split(/\s+/).filter(Boolean),d=(e-s)/Math.max(a.length,1);return a.map((w,i)=>({w,s:s+i*d,e:s+(i+1)*d}))}
+function group(ws,n){const o=[];let c=[];ws.forEach((w,i)=>{c.push(w);const nx=ws[i+1];
+ if(c.length>=n||!nx||nx.s-w.e>.7||(/[.!?]$/.test(w.w)&&c.length>=2)){o.push({s:c[0].s,e:c[c.length-1].e,words:c});c=[]}});return o}
+const flat=()=>caps.flatMap(c=>c.words);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function renderList(){const L=$('#list');L.innerHTML='';lastOn=-2;
+ if(!caps.length){L.innerHTML='<p style="color:var(--m)">No captions yet.</p>';return}
+ caps.forEach((c,i)=>{const d=document.createElement('div');d.className='row';d.dataset.i=i;
+  d.innerHTML=`<div class="tm"><input type="number" step=".1" value="${c.s.toFixed(2)}" data-k="s"><input type="number" step=".1" value="${c.e.toFixed(2)}" data-k="e"><button data-a="del">✕</button></div><textarea rows="2">${esc(txt(c))}</textarea>`;L.appendChild(d)})}
+$('#list').addEventListener('input',e=>{if(e.target.tagName!=='TEXTAREA')return;const i=+e.target.closest('.row').dataset.i,c=caps[i];c.words=mk(e.target.value,c.s,c.e)});
+$('#list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const i=+e.target.closest('.row').dataset.i,c=caps[i];c[k]=+e.target.value;c.words=mk(txt(c),c.s,c.e)});
+$('#list').addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;const i=+r.dataset.i;
+ if(e.target.dataset.a==='del'){caps.splice(i,1);renderList();return}
+ sel=i;if(e.target.tagName==='INPUT')return;v.pause();v.currentTime=caps[i].s+.05});
+$('#list').addEventListener('focusin',e=>{const r=e.target.closest('.row');if(!r)return;const i=+r.dataset.i;if(sel!==i){sel=i;v.pause();v.currentTime=caps[i].s+.05}});
+$('#add').onclick=()=>{const t=v.currentTime||0;caps.push({s:t,e:t+2,words:mk('New caption',t,t+2)});caps.sort((a,b)=>a.s-b.s);renderList()};
+$('#rg').onclick=()=>{if(!caps.length)return;caps=group(flat(),+$('#wpc').value||4);renderList()};
+
+/* ---------- styles UI ---------- */
+function buildCards(){const box=$('#cards');box.innerHTML='';
+ STY.forEach((s,i)=>{const d=document.createElement('div');d.className='card'+(i===0?' on':'');
+  const c=document.createElement('canvas');c.width=300;c.height=120;d.append(c);d.insertAdjacentHTML('beforeend',`<small>${s.n}</small>`);
+  const W=[{w:'just',s:0,e:1},{w:'pure',s:1,e:2},{w:'energy',s:2,e:3}];
+  drawCap(c.getContext('2d'),300,120,W,2.5,{...s,size:s.size*.8},.5);
+  d.onclick=()=>{S={...s,...(S.mv?{x:S.x,y:S.y,mv:1}:{})};document.querySelectorAll('.card').forEach(x=>x.classList.remove('on'));d.classList.add('on');syncCt()};box.append(d)})}
+const CT=[['Font','f','sel'],['Size','size','r',20,260,1],['Horizontal','x','r',.05,.95,.01],['Lyric video (3 lines)','lyr','k'],['Vertical position','y','r',.1,.95,.01],['Text colour','fill','c'],['Accent colour','fill2','c'],['Accent size','k2','r',.5,3,.05],['Small words','k1','r',.4,1.3,.05],['Karaoke highlight','kar','k'],['Karaoke sweep','wipe','k'],['Fade in/out','fade','k'],['Wiggle','wig','k'],['Active word','hi','c'],['Outline colour','st','c'],['Outline width','sw','r',0,18,1],['Glow amount','gb','r',0,40,1],['Glow colour','gl','c'],['Background box','bx','k'],['Box colour','bc','c'],['UPPERCASE','up','k'],['Word pop','pop','k']];
+function buildCt(){const o=$('#ct');CT.forEach(([l,k,t,a,b,s])=>{
+ const lab=document.createElement('label');lab.textContent=l;let el;
+ if(t==='sel'){el=document.createElement('select');FONTS.forEach(f=>el.add(new Option(f,f)))}
+ else{el=document.createElement('input');el.type=t==='r'?'range':t==='c'?'color':'checkbox';if(t==='r'){el.min=a;el.max=b;el.step=s}}
+ el.id='c_'+k;el.oninput=()=>{S[k]=t==='k'?+el.checked:t==='r'?+el.value:el.value;if(k==='fill')S.g2=null};o.append(lab,el)})}
+function syncCt(){CT.forEach(([l,k,t])=>{const el=$('#c_'+k);if(t==='k')el.checked=!!S[k];else el.value=S[k]??'#ffffff'})}
+
+/* ---------- video ---------- */
+const FR={r:'orig',bg:'#0b0b0d',fill:0};
+function sizeCv(m){const R={'9:16':9/16,'1:1':1,'4:5':.8,'16:9':16/9},vw=v.videoWidth||1080,vh=v.videoHeight||1920;let W,H;
+ if(FR.r==='orig'){const k=Math.min(1,m/Math.max(vw,vh));W=vw*k;H=vh*k}else{const q=R[FR.r];if(q>=1){W=m;H=m/q}else{H=m;W=m*q}}
+ cv.width=Math.round(W/2)*2;cv.height=Math.round(H/2)*2}
+function drawVid(W,H){const vw=v.videoWidth,vh=v.videoHeight;if(FR.r==='orig'){cx.drawImage(v,0,0,W,H);return}
+ cx.fillStyle=FR.bg;cx.fillRect(0,0,W,H);const k=(FR.fill?Math.max:Math.min)(W/vw,H/vh),w=vw*k,h=vh*k;cx.drawImage(v,(W-w)/2,(H-h)/2,w,h)}
+function load(f){exported=false;if(v.src)URL.revokeObjectURL(v.src);caps=[];lastOn=-2;renderList();file=f;v.src=URL.createObjectURL(f);v.onloadedmetadata=()=>{if(v.duration>480){toast('Beta supports videos up to 8 minutes. Long-form support is coming soon.');file=null;return}
+ sizeCv(720);
+ cv.hidden=false;$('#drop').hidden=true;$('#bar').style.display='flex';$('#sk').max=v.duration;['tr','imp','srt','ex'].forEach(i=>$('#'+i).disabled=false);$('#st').textContent=''}}
+$('#drop').onclick=()=>$('#fi').click();$('#fi').onchange=e=>{const f=e.target.files[0];e.target.value='';f&&load(f)};
+$('#drop').ondragover=e=>{e.preventDefault();$('#drop').classList.add('h')};$('#drop').ondragleave=()=>$('#drop').classList.remove('h');
+$('#drop').ondrop=e=>{e.preventDefault();const f=e.dataTransfer.files[0];f&&f.type.startsWith('video')&&load(f)};
+$('#pl').onclick=()=>v.paused?v.play():v.pause();
+v.onplay=()=>$('#pl').textContent='❚❚';v.onpause=()=>$('#pl').textContent='▶';
+$('#sk').oninput=e=>v.currentTime=+e.target.value;
+const fm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const FX={};['ft','fb','fbars','fgr'].forEach(id=>{const e=$('#'+id),u=()=>{FX[id]=e.type==='checkbox'?e.checked:e.value};e.oninput=u;u()});
+const gcv=document.createElement('canvas');gcv.width=gcv.height=160;(()=>{const g=gcv.getContext('2d'),d=g.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=255}g.putImageData(d,0,0)})();let gpat=null;
+function grain(){gpat=gpat||cx.createPattern(gcv,'repeat');cx.save();cx.globalAlpha=.07;cx.translate(Math.random()*160,Math.random()*160);cx.fillStyle=gpat;cx.fillRect(-160,-160,cv.width+160,cv.height+160);cx.restore()}
+function titleCard(t){const W=cv.width,H=cv.height,a=t<.5?t/.5:t>3.1?Math.max(0,(3.6-t)/.5):1;cx.save();cx.globalAlpha=.55*a;cx.fillStyle='#000';cx.fillRect(0,0,W,H);cx.globalAlpha=a;cx.fillStyle='#fff';cx.textAlign='center';cx.textBaseline='middle';
+ let fs=W*.07;const f=()=>cx.font=`italic 700 ${fs}px "Playfair Display"${FB}`;f();while(cx.measureText(FX.ft).width>W*.9&&fs>10){fs*=.9;f()}cx.fillText(FX.ft,W/2,H*.46);
+ if(FX.fb){cx.font=`500 ${W*.032}px Poppins${FB}`;cx.globalAlpha=a*.8;cx.fillText('Directed by '+FX.fb,W/2,H*.56)}cx.restore()}
+let lastDraw=0,lastUi=0;const kick=()=>{lastDraw=0};
+['input','click','wheel','pointermove'].forEach(ev=>document.addEventListener(ev,kick));v.addEventListener('seeked',kick);
+function loop(now){
+ requestAnimationFrame(loop);
+ if(v.readyState<2||(v.paused&&now-lastDraw<120))return;lastDraw=now;
+ const W=cv.width,H=cv.height,t=v.currentTime;drawVid(W,H);
+ if(MODE==='film'&&FX.fbars){const bh=Math.max(0,(H-W/2.39)/2);cx.fillStyle='#000';cx.fillRect(0,0,W,bh);cx.fillRect(0,H-bh,W,bh)}
+ const i=caps.findIndex(c=>t>=c.s&&t<c.e+.1);BOX=null;
+ if(i>=0){const c0=caps[i];
+  if(S.lyr){const gap=S.size*W/1080*1.7/H;[-1,1].forEach(d=>{const n=caps[i+d];if(n){cx.globalAlpha=.35;drawCap(cx,W,H,n.words,-1,S,S.y+d*gap,.72);cx.globalAlpha=1}})}
+  cx.globalAlpha=S.fade?Math.max(0,Math.min(1,(t-c0.s)/.25,(c0.e+.1-t)/.25)):1;
+  drawCap(cx,W,H,c0.words,t,S,S.y,S.pop?Math.min(1,.8+(t-c0.s)*1.5):1);cx.globalAlpha=1;
+  if(!busy&&v.paused&&BOX){cx.save();cx.setLineDash([8,6]);cx.strokeStyle='#ffd21f';cx.lineWidth=2;cx.strokeRect(BOX[0],BOX[1],BOX[2]-BOX[0],BOX[3]-BOX[1]);cx.beginPath();cx.arc(BOX[2],BOX[3],hr(),0,7);cx.fillStyle='#ffd21f';cx.fill();cx.restore()}}
+ if(MODE==='film'){if(FX.fgr)grain();if(FX.ft&&t<3.6)titleCard(t)}
+ if(now-lastUi>120){lastUi=now;updSteps();
+  if(i!==lastOn&&!busy){lastOn=i;const rows=document.querySelectorAll('.row');rows.forEach((r,j)=>r.classList.toggle('on',j===i));const r=rows[i];if(r&&!v.paused&&!$('#list').contains(document.activeElement))r.scrollIntoView({block:'nearest'})}
+  if(document.activeElement!==$('#sk'))$('#sk').value=t;$('#tt').textContent=fm(t)+' / '+fm(v.duration||0)}}
+
+/* ---------- transcription (Whisper in the browser) ---------- */
+$('#tr').onclick=async()=>{if(!file||busy)return;busy=true;$('#tr').disabled=true;const st=$('#st');
+ try{st.textContent='Loading speech model (first run downloads ~40–250 MB)…';
+  const {pipeline}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2');
+  const mid=$('#mdl').value,asr=ASR[mid]||(ASR[mid]=await pipeline('automatic-speech-recognition',mid,{progress_callback:p=>{if(p.status==='progress')st.textContent=`Downloading model… ${Math.round(p.progress)}%`}}));
+  st.textContent='Reading audio…';let a=await getAudio($('#song').checked);
+  st.textContent='Transcribing… (this can take a minute)';
+  const o={chunk_length_s:30,stride_length_s:5,task:$('#wen').checked?'translate':'transcribe'};if($('#lg').value)o.language=$('#lg').value;
+  const go=async a=>{try{return await asr(a,{...o,return_timestamps:'word'})}catch(e){return await asr(a,{...o,return_timestamps:true})}};
+  const toW=out=>out.chunks.flatMap(c=>{const t=c.text.trim(),s=c.timestamp[0],e=c.timestamp[1]??s+2;return t.split(/\s+/).length>1?mk(t,s,e):[{w:t,s,e}]}).filter(w=>w.w&&!/[\[\]\(\)♪\*]/.test(w.w));
+  let ws=toW(await go(a));
+  if(ws.length<3&&!$('#song').checked){st.textContent='Few words found — retrying with vocal boost…';a=await getAudio(true);ws=toW(await go(a))}
+  ws.forEach((w,i)=>{const n=ws[i+1];if(n&&n.s-w.e<.3)w.e=n.s});
+  caps=musicCaps(group(ws,+$('#wpc').value||4),envOf(a));if($('#out').value==='roman')toRoman(true);renderList();st.textContent=ws.length<3?'No clear vocals found — marked as ♪ Music. Have the lyrics? Open the 🎵 Lyrics tab: paste + Tap-sync.':`Done — ${caps.length} captions. Edit text/timing on the left, pick a style on the right.`;
+ }catch(err){console.error(err);st.textContent='Transcription failed: '+(err.message||err)+' — you can still import an .srt or add captions manually.'}
+ busy=false;$('#tr').disabled=false};
+
+/* ---------- SRT ---------- */
+const ts=t=>{const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=(t%60).toFixed(3).padStart(6,'0').replace('.',',');return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+s};
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
+$('#srt').onclick=()=>dl(new Blob([caps.map((c,i)=>`${i+1}\n${ts(c.s)} --> ${ts(c.e)}\n${txt(c)}\n`).join('\n')],{type:'text/plain'}),'captions.srt');
+$('#imp').onclick=()=>$('#fs').click();
+$('#fs').onchange=async e=>{const t=await e.target.files[0].text(),re=/(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)/;
+ caps=t.replace(/\r/g,'').split(/\n\n+/).map(b=>{const l=b.split('\n'),i=l.findIndex(x=>re.test(x));if(i<0)return null;const m=l[i].match(re),n=m.map(Number),s=n[1]*3600+n[2]*60+n[3]+n[4]/1000,e2=n[5]*3600+n[6]*60+n[7]+n[8]/1000;
+  return {s,e:e2,words:mk(l.slice(i+1).join(' '),s,e2)}}).filter(Boolean);renderList()};
+
+/* ---------- export video with burned-in captions ---------- */
+let rec=null,cancelled=false;
+const seek=t=>new Promise(r=>{if(Math.abs(v.currentTime-t)<.01)return r();v.onseeked=()=>{v.onseeked=null;r()};v.currentTime=t});
+function setBusy(b){busy=b;['tr','imp','srt','pl','add','rg'].forEach(i=>$('#'+i).disabled=b);$('#sk').disabled=b;
+ const e=$('#ex');e.textContent=b?'✕ Cancel export':'⬇ Export video';e.classList.toggle('cx',b);e.classList.toggle('pri',!b);$('#pg').style.display=b?'block':'none'}
+$('#ex').onclick=async()=>{
+ if(busy){if(rec){cancelled=true;rec.state!=='inactive'&&rec.stop()}return}
+ if(!file)return;cancelled=false;setBusy(true);const st=$('#st');let tick,lock;
+ try{
+  v.pause();await seek(0);
+  if(!aud){const ac=new AudioContext(),src=ac.createMediaElementSource(v),dst=ac.createMediaStreamDestination();src.connect(dst);src.connect(ac.destination);aud={ac,dst}}
+  await aud.ac.resume();try{lock=await navigator.wakeLock.request('screen')}catch(e){}
+  sizeCv(1080);const stream=cv.captureStream(30);aud.dst.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  const mime=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)),ch=[];
+  rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:10e6});rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  const done=new Promise(res=>rec.onstop=res);
+  v.onended=()=>setTimeout(()=>rec.state!=='inactive'&&rec.stop(),400);
+  rec.start(500);await v.play();
+  tick=setInterval(()=>{const p=Math.min(100,Math.round(v.currentTime/v.duration*100));$('#pg i').style.width=p+'%';
+   st.textContent=document.hidden?'⚠ Tab is in the background — export pauses. Switch back to this tab.':`Exporting in real time… ${p}% (keep this tab open)`},250);
+  await done;
+  if(cancelled)st.textContent='Export cancelled.';
+  else{const ext=mime.includes('mp4')?'mp4':'webm';dl(new Blob(ch,{type:mime.split(';')[0]}),'caption-studio.'+ext);exported=true;st.textContent='Export complete ✔ Saved as shyams-captioned.'+ext}
+ }catch(err){console.error(err);st.textContent='Export failed: '+(err.message||err)}
+ clearInterval(tick);v.onended=null;v.pause();try{lock&&lock.release()}catch(e){}
+ rec=null;$('#pg i').style.width='0';sizeCv(720);await seek(0);setBusy(false)};
+
+
+/* ---------- languages, translation, Tanglish ---------- */
+const ASR={};
+const LANG=[['Tamil','ta','tam_Taml'],['Hindi','hi','hin_Deva'],['Malayalam','ml','mal_Mlym'],['Telugu','te','tel_Telu'],['Kannada','kn','kan_Knda'],['Bengali','bn','ben_Beng'],['Marathi','mr','mar_Deva'],['Gujarati','gu','guj_Gujr'],['Punjabi','pa','pan_Guru'],['Urdu','ur','urd_Arab'],['English','en','eng_Latn'],['French','fr','fra_Latn'],['German','de','deu_Latn'],['Spanish','es','spa_Latn'],['Portuguese','pt','por_Latn'],['Italian','it','ita_Latn'],['Russian','ru','rus_Cyrl'],['Arabic','ar','arb_Arab'],['Turkish','tr','tur_Latn'],['Indonesian','id','ind_Latn'],['Japanese','ja','jpn_Jpan'],['Korean','ko','kor_Hang'],['Chinese','zh','zho_Hans']];
+$('#lg').add(new Option('Auto-detect',''));LANG.forEach(l=>{$('#lg').add(new Option(l[0],l[1]));$('#tg').add(new Option(l[0],l[2]))});$('#tg').value='eng_Latn';
+const guess=t=>/[\u0B80-\u0BFF]/.test(t)?'tam_Taml':/[\u0D00-\u0D7F]/.test(t)?'mal_Mlym':/[\u0C00-\u0C7F]/.test(t)?'tel_Telu':/[\u0C80-\u0CFF]/.test(t)?'kan_Knda':/[\u0980-\u09FF]/.test(t)?'ben_Beng':/[\u0900-\u097F]/.test(t)?'hin_Deva':'eng_Latn';
+const keep=c=>{if(!c.o)c.o=c.words};
+$('#ro').onclick=()=>{caps.forEach(c=>{if(c.o)c.words=c.o;delete c.o});renderList()};
+const TC={க:'k',ங:'ng',ச:'s',ஞ:'nj',ட:'t',ண:'n',த:'th',ந:'n',ப:'p',ம:'m',ய:'y',ர:'r',ல:'l',வ:'v',ழ:'zh',ள:'l',ற:'r',ன:'n',ஜ:'j',ஷ:'sh',ஸ:'s',ஹ:'h'},VD={க:'g',ச:'s',ட:'d',த:'dh',ப:'b',ற:'r'},
+TV={அ:'a',ஆ:'aa',இ:'i',ஈ:'ee',உ:'u',ஊ:'oo',எ:'e',ஏ:'ae',ஐ:'ai',ஒ:'o',ஓ:'o',ஔ:'au'},TS={'ா':'aa','ி':'i','ீ':'ee','ு':'u','ூ':'oo','ெ':'e','ே':'ae','ை':'ai','ொ':'o','ோ':'o','ௌ':'au'};
+function tam2rom(s){let o='',pv=false,pn=false;const a=[...s];
+ for(let i=0;i<a.length;i++){const c=a[i],n=a[i+1];
+  if(TC[c]){o+=c==='ற'&&pn?'dr':(pv||pn)&&VD[c]&&n!=='்'&&c!=='ற'?VD[c]:TC[c];const nas='ஙஞணநமன'.includes(c);
+   if(n==='்'){i++;pv=false;pn=nas}else if(TS[n]){o+=TS[n];i++;pv=true;pn=false}else{o+='a';pv=true;pn=false}}
+  else if(TV[c]){o+=TV[c];pv=true;pn=false}else{o+=c;pv=false;pn=false}}return o}
+const toRoman=quiet=>{let n=0;caps.forEach(c=>{const t=txt(c);if(/[\u0B80-\u0BFF]/.test(t)){keep(c);c.words=mk(t.replace(/[\u0B80-\u0BFF]+/g,tam2rom),c.s,c.e);n++}});
+ if(!quiet)$('#st').textContent=n?'Converted to Tanglish. Edit any spelling you like. (Roman output for other languages is coming next.)':(caps.some(c=>c.o)?'Already in Tanglish — use ↺ Original to go back.':'Tanglish works on Tamil text. Transcribe a Tamil video first (Spoken = Tamil).');renderList()};$('#rm').onclick=()=>toRoman();
+$('#tx').onclick=async()=>{if(!caps.length||busy)return;busy=true;const st=$('#st');
+ try{const {pipeline}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2');
+  st.textContent='Loading translation model (first time ~600 MB, then cached)…';
+  const tr=ASR.nllb||(ASR.nllb=await pipeline('translation','Xenova/nllb-200-distilled-600M',{progress_callback:p=>{if(p.status==='progress')st.textContent=`Downloading translation model… ${Math.round(p.progress)}%`}}));
+  const src=guess(caps.map(c=>(c.o?c.o.map(w=>w.w).join(' '):txt(c))).join(' ')),tgt=$('#tg').value;
+  for(let i=0;i<caps.length;i++){const c=caps[i];keep(c);st.textContent=`Translating ${i+1}/${caps.length}…`;
+   const out=await tr(c.o.map(w=>w.w).join(' '),{src_lang:src,tgt_lang:tgt,max_length:200});c.words=mk(out[0].translation_text,c.s,c.e)}
+  st.textContent='Translated ✔ — edit anything, then pick a style. Use ↺ Original to go back.';renderList();
+ }catch(e){console.error(e);st.textContent='Translation failed: '+(e.message||e)}busy=false};
+
+/* ---------- audio helpers, music detection ---------- */
+async function getAudio(boost){const ac=new AudioContext({sampleRate:16000}),ab=await ac.decodeAudioData(await file.arrayBuffer());let a;
+ if(boost){const oc=new OfflineAudioContext(1,ab.length,16000),src=oc.createBufferSource();src.buffer=ab;
+  const hp=oc.createBiquadFilter();hp.type='highpass';hp.frequency.value=180;const lp=oc.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;
+  src.connect(hp);hp.connect(lp);lp.connect(oc.destination);src.start();a=(await oc.startRendering()).getChannelData(0).slice();
+  let m=0;for(let i=0;i<a.length;i++)m=Math.max(m,Math.abs(a[i]));if(m>0)for(let i=0;i<a.length;i++)a[i]*=.9/m}
+ else{a=ab.getChannelData(0);if(ab.numberOfChannels>1){const b=ab.getChannelData(1);a=a.map((x,i)=>(x+b[i])/2)}}
+ ac.close();return a}
+const HOP=.25;
+function envOf(a){const n=Math.floor(a.length/(16000*HOP)),e=[];for(let i=0;i<n;i++){let s=0;const o=i*4000;for(let j=0;j<4000;j++)s+=a[o+j]*a[o+j];e.push(Math.sqrt(s/4000))}return e}
+function musicCaps(cs,env){const out=[...cs];if(!env.length)return out;const th=Math.max(...env)*.06,cov=t=>cs.some(c=>t>=c.s-.3&&t<=c.e+.3);let a=null;
+ for(let i=0;i<=env.length;i++){const t=i*HOP,ok=i<env.length&&env[i]>th&&!cov(t);if(ok&&a===null)a=t;if(!ok&&a!==null){if(t-a>=2.5)out.push({s:a,e:t,words:mk('♪ Music ♪',a,t)});a=null}}
+ return out.sort((x,y)=>x.s-y.s)}
+
+/* ---------- canvas drag / resize ---------- */
+const pt=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}},hr=()=>14*cv.width/cv.getBoundingClientRect().width,cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+cv.onpointerdown=e=>{const p=pt(e);let m='click';if(BOX&&!busy){if(Math.hypot(p.x-BOX[2],p.y-BOX[3])<hr()*1.6)m='size';else if(p.x>BOX[0]-10&&p.x<BOX[2]+10&&p.y>BOX[1]-10&&p.y<BOX[3]+10)m='move'}drag={m,sx:p.x,sy:p.y,mv:0,ox:S.x,oy:S.y,os:S.size};cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{const p=pt(e);if(!drag){cv.style.cursor=BOX&&!busy?(Math.hypot(p.x-BOX[2],p.y-BOX[3])<hr()*1.6?'nwse-resize':(p.x>BOX[0]&&p.x<BOX[2]&&p.y>BOX[1]&&p.y<BOX[3]?'move':'pointer')):'pointer';return}
+ const dx=p.x-drag.sx,dy=p.y-drag.sy;if(Math.hypot(dx,dy)>5)drag.mv=1;if(!drag.mv)return;
+ if(drag.m==='move'){S.mv=1;S.x=cl(drag.ox+dx/cv.width,.05,.95);S.y=cl(drag.oy+dy/cv.height,.05,.95);syncCt()}else if(drag.m==='size'){S.size=cl(drag.os*(1+dx/cv.width*3),20,260);syncCt()}};
+cv.onpointerup=()=>{if(drag&&!drag.mv)v.paused?v.play():v.pause();drag=null};
+cv.onwheel=e=>{e.preventDefault();S.size=cl(S.size*(e.deltaY<0?1.05:.95),20,260);syncCt()};
+
+/* ---------- lyrics tab ---------- */
+const lines=()=>$('#lt').value.split('\n').map(x=>x.trim()).filter(Boolean);
+const mkLines=(a,dur)=>a.map((l,i)=>{const s=l.t,e=a[i+1]?a[i+1].t-.05:Math.min(dur,s+4);return{s,e,words:mk(l.x,s,e)}});
+function tab(n){$('#cap').hidden=!!n;$('#lyp').hidden=!n;$('#tc').classList.toggle('pri',!n);$('#tl').classList.toggle('pri',!!n)}
+$('#tc').onclick=()=>tab(0);$('#tl').onclick=()=>tab(1);
+$('#la').onclick=async()=>{const L=lines();if(!L.length||!file)return;$('#lh').textContent='Analysing audio…';
+ const env=envOf(await getAudio(true)),th=Math.max(...env)*.08,f=env.findIndex(x=>x>th),l=env.length-1-[...env].reverse().findIndex(x=>x>th),t0=Math.max(0,f*HOP),t1=Math.min(v.duration,(l+1)*HOP),tot=L.reduce((s,x)=>s+x.length+8,0);
+ let t=t0;caps=mkLines(L.map(x=>{const o={t,x};t+=(t1-t0)*(x.length+8)/tot;return o}),v.duration);if($('#out').value==='roman')toRoman(true);renderList();tab(0);$('#st').textContent='Lyrics placed across the song. For exact timing use 👆 Tap-sync, or edit times on the left.'};
+let tap=null;
+const showTap=()=>{$('#lh').innerHTML=tap?`Press <b>Space / Enter</b> as this line starts:<br><b style="font-size:17px;color:var(--a)">${esc(tap.L[tap.i])}</b><br><button id="ln" class="pri" style="margin-top:6px">Line starts now ➜</button>`:'';const b=$('#ln');if(b)b.onclick=hit};
+function hit(){if(!tap)return;tap.arr.push({t:v.currentTime,x:tap.L[tap.i]});tap.i++;
+ if(tap.i>=tap.L.length){caps=mkLines(tap.arr,v.duration);tap=null;v.pause();if($('#out').value==='roman')toRoman(true);renderList();tab(0);$('#lh').textContent='';$('#st').textContent='Lyrics synced ✔ — fine-tune any time on the left.'}else showTap()}
+$('#lk').onclick=()=>{const L=lines();if(!L.length||!file)return;document.activeElement.blur();tap={L,i:0,arr:[]};v.currentTime=0;v.play();showTap()};
+document.addEventListener('keydown',e=>{if(tap&&(e.code==='Space'||e.code==='Enter')&&e.target.tagName!=='TEXTAREA'){e.preventDefault();hit()}});
+$('#le').onclick=()=>{const f=t=>`[${String(Math.floor(t/60)).padStart(2,'0')}:${(t%60).toFixed(2).padStart(5,'0')}]`;dl(new Blob([caps.map(c=>f(c.s)+txt(c)).join('\n')],{type:'text/plain'}),'lyrics.lrc')};
+$('#li').onclick=()=>$('#fl').click();
+$('#fl').onchange=async e=>{const t=await e.target.files[0].text(),a=[];t.split(/\r?\n/).forEach(l=>{const m=l.match(/^\[(\d+):(\d+(?:\.\d+)?)\](.*)$/);if(m&&m[3].trim())a.push({t:+m[1]*60+ +m[2],x:m[3].trim()})});
+ if(a.length&&file){caps=mkLines(a,v.duration);renderList();tab(0)}else $('#lt').value=t};
+
+/* ---------- Phase 2 UI layer ---------- */
+let exported=false,stKey='';
+function updSteps(){const n=exported?4:!file?1:!caps.length?2:3,k=n+(busy?'b':'');if(k===stKey)return;stKey=k;
+ document.querySelectorAll('#steps li').forEach((li,i)=>{li.className=i+1<n?'done':i+1===n?'cur':''});
+ $('#tr').classList.toggle('next',n===2&&!busy);$('#ex').classList.toggle('next',n===3&&!busy)}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),4500)}
+const FEEDBACK_URL='mailto:feedback@yourdomain.com?subject=Caption%20Studio%20feedback'; // <-- replace with your Google Form / email
+$('#fbk').onclick=()=>window.open(FEEDBACK_URL,'_blank');
+$('#hp').onclick=()=>$('#dh').showModal();$('#tm').onclick=()=>$('#dt').showModal();
+document.querySelectorAll('dialog .x').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+[['9:16','9:16'],['1:1','1:1'],['4:5','4:5'],['16:9','16:9'],['orig','Original']].forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.r=k;if(k==='orig')b.className='on';
+ b.onclick=()=>{FR.r=k;document.querySelectorAll('#fr button').forEach(x=>x.classList.toggle('on',x===b));if(v.videoWidth)sizeCv(720)};$('#fr').append(b)});
+$('#fbg').oninput=e=>FR.bg=e.target.value;$('#ffill').onchange=e=>FR.fill=e.target.checked?1:0;
+document.addEventListener('keydown',e=>{const T=e.target.tagName;if(tap||!file||T==='TEXTAREA'||T==='SELECT'||(T==='INPUT'&&e.target.type!=='range'&&e.target.type!=='checkbox'))return;
+ if(e.code==='Space'&&T!=='BUTTON'){e.preventDefault();v.paused?v.play():v.pause()}else if(e.code==='ArrowRight')v.currentTime+=2;else if(e.code==='ArrowLeft')v.currentTime-=2});
+if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){const b=$('#banner');b.hidden=false;b.textContent='Please use Chrome, Edge or Brave on a computer for transcription and export.'}
+buildCt();Object.entries(MODES).forEach(([k,o])=>{const b=document.createElement('button');b.textContent=o.n;b.dataset.m=k;b.onclick=()=>setMode(k);$('#seg').append(b)});setMode('short');$('#lg').value='ta';
+Promise.all([...FONTS,'Noto Sans Devanagari','Noto Sans Malayalam','Noto Sans Telugu','Noto Sans Kannada','Noto Sans Bengali'].map(f=>document.fonts.load(`700 40px "${f}"`,'Aa தமிழ் हिंदी മലയാളം తెలుగు ಕನ್ನಡ বাংলা'))).then(()=>buildCards());
+requestAnimationFrame(loop);
+</script></body></html>
