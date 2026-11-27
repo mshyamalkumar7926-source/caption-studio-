@@ -387,8 +387,8 @@ function updSteps(){const n=exported?4:!file?1:!caps.length?2:3,k=n+(busy?'b':''
  document.querySelectorAll('#steps li').forEach((li,i)=>{li.className=i+1<n?'done':i+1===n?'cur':''});
  $('#tr').classList.toggle('next',n===2&&!busy);$('#ex').classList.toggle('next',n===3&&!busy)}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),4500)}
-const FEEDBACK_URL='mailto:feedback@yourdomain.com?subject=Caption%20Studio%20feedback'; // <-- replace with your Google Form / email
-$('#fbk').onclick=()=>window.open(FEEDBACK_URL,'https://docs.google.com/forms/d/e/1FAIpQLSd3WjOl8JvgeWNxrVmKNm8dkdSuWsQ4MI4WW2YnEud2bzoMMA/viewform?usp=header');
+const FEEDBACK_URL='https://docs.google.com/forms/d/e/1FAIpQLSd3WjOl8JvgeWNxrVmKNm8dkdSuWsQ4MI4WW2YnEud2bzoMMA/viewform?usp=header'; // <-- replace with your Google Form / email
+$('#fbk').onclick=()=>window.open(FEEDBACK_URL,'_blank');
 $('#hp').onclick=()=>$('#dh').showModal();$('#tm').onclick=()=>$('#dt').showModal();
 document.querySelectorAll('dialog .x').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 [['9:16','9:16'],['1:1','1:1'],['4:5','4:5'],['16:9','16:9'],['orig','Original']].forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.r=k;if(k==='orig')b.className='on';
